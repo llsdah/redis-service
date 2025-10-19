@@ -1,0 +1,67 @@
+application:
+  environment: dev
+  group_code: "003"
+  name: "redis-service"
+  header_name: "X-Fw-Header"
+  session_id_header_name: "X-Fw-Session-Id"
+  grpc_port: 50052
+  http_port: 8090
+  log:
+    topic: "topic1"
+    inbound:
+      request: "log.source.in"
+      response: "log.source.out"
+    outbound:
+      request: "log.target.in"
+      response: "log.target.out"
+
+
+redis:
+  mode: "standalone"         # 또는 "standalone"
+  host: "127.0.0.1:6379"  # standalone일 때만 사용
+  nodes:                  # cluster일 때만 사용
+    - "192.168.1.10:6379"
+    - "192.168.1.11:6379"
+    - "192.168.1.12:6379"
+  #username: "" #
+  password: "" #
+  default_ttl_seconds: 60
+  
+db:
+  enabled: true   
+  driver: "mysql"        # "mysql" (MariaDB 드라이버)
+  host: "127.0.0.1"
+  port: 3306
+  user: "root"
+  password: "1234"
+  name: "test"      # schema/database name
+
+fw:
+  valid_session_keys: ENC(x6F5/VpWiFkXcra6+te4EK20e+Qwu19wpE0xOxykx15wgSY=) #"FSK"
+  valid_cache_keys: ENC(WcGupQ3/fMPUlMf0x/T/pocQ/MZmJ7TBNVPyeoKMxPU+) #"FCK"
+
+tracing:
+  enabled: true
+  otlp:
+    endpoint: "127.0.0.1:4317"
+    insecure: true
+
+
+kafka:
+  enabled: true
+  brokers: ["localhost:9092"]
+  client_id: "service-gateway"
+  acks: "all"                 # none|leader|all
+  compression: "snappy"       # none|gzip|snappy|lz4|zstd
+  timeout_ms: 5000            # 개별 write 타임아웃
+  batch_bytes: 1048576        # 1MiB
+  batch_timeout_ms: 10
+  sasl:
+    enabled: false
+    mechanism: "SCRAM-SHA-256"
+    username: ""
+    password: ""
+  tls:
+    enabled: false
+    insecure_skip_verify: false
+
